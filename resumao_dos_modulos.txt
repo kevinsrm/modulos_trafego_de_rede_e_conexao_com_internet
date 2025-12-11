@@ -1,0 +1,31 @@
+Com certeza! Para te ajudar a relembrar os comandos e conceitos desde o módulo de tráfego de rede até a conexão com a internet, preparei um resumo focado nos pontos mais importantes e nos comandos utilizados.
+
+Resumo:
+
+VLANs (Redes Locais Virtuais):
+As VLANs são utilizadas para segmentar uma rede local (LAN) em domínios de broadcast menores e mais gerenciáveis. Isso melhora a segurança, o desempenho e facilita o gerenciamento da rede.
+Roteamento entre VLANs:
+Para permitir a comunicação entre diferentes VLANs, é necessário configurar o roteamento entre elas. Isso pode ser feito utilizando um roteador ou um switch de camada 3.
+Políticas de Acesso:
+As políticas de acesso, como Access Control Lists (ACLs), são utilizadas para controlar o tráfego de rede, permitindo ou negando o acesso a determinados recursos ou serviços.
+Conexão com a Internet:
+Para conectar uma rede local à internet, é necessário configurar um roteador para atuar como gateway padrão e utilizar o protocolo NAT (Network Address Translation) para traduzir os endereços IP privados da rede local em um único endereço IP público.
+NAT (Network Address Translation):
+O NAT é um protocolo que permite que vários dispositivos em uma rede local compartilhem um único endereço IP público para acessar a internet. Isso é feito traduzindo os endereços IP privados da rede local em um endereço IP público quando o tráfego sai da rede local, e traduzindo o endereço IP público de volta para o endereço IP privado quando o tráfego retorna para a rede local.
+Comandos Utilizados:
+
+enable: Entra no modo privilegiado de execução.
+configure terminal: Entra no modo de configuração global.
+ip access-list standard NAT: Cria uma lista de acesso padrão chamada "NAT".
+permit 172.16.0.0 0.0.255.255: Permite o tráfego da rede 172.16.0.0/16.
+interface Fa 0/0.1: Entra na configuração da interface FastEthernet 0/0.1.
+ip nat inside: Define a interface como interna para o NAT.
+interface serial 0/1/0: Entra na configuração da interface Serial 0/1/0.
+ip nat outside: Define a interface como externa para o NAT.
+ip nat inside source list NAT interface serial 0/1/0 overload: Configura o NAT para usar a lista de acesso "NAT" e a interface serial 0/1/0 para tradução, permitindo o uso simultâneo do IP público.
+show ip nat translations: Exibe as traduções NAT em tempo real.
+ping 150.1.1.1: Envia pacotes de teste para o endereço IP 150.1.1.1.
+Dica:
+
+Experimente usar o comando show running-config para visualizar a configuração completa do roteador e verificar se todas as configurações foram aplicadas corretamente.
+Espero que este resumo e os comandos te ajudem a relembrar os principais pontos abordados nas aulas! Se tiver mais alguma dúvida ou precisar de ajuda com algum tópico específico, é só me perguntar.

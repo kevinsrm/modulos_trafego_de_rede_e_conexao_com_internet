@@ -1,0 +1,101 @@
+
+
+
+ 07
+Configurando listas de acesso
+PRÓXIMA ATIVIDADE
+
+Play Video
+Transcrição
+Inserimos um servidor na nossa rede do Instituto Inovae e configuramos uma lista de acesso. Criamos essa lista no roteador, mas ainda falta alguma configuração.
+
+Anteriormente realizamos um teste com o computador da coordenação e do pesquisador B, porém ambos os PCs tiveram acesso à página armazenada no servidor indesejadamente. O desejado é que apenas os servidores da gerência e da coordenação tenham este acesso.
+
+Vamos faremos mais um teste no modo simulação para descobrir o que está ocorrendo. Então clicamos no botão "Simulation", no canto direito da barra inferior azul. Em seguida, abrimos o terminal do pesquisador B, acessarmos o navegador web e escrevemos o endereço do servidor na barra da URL: "172.16.4.2".
+
+Pressionamos "Enter" para acessar a página e clicamos no botão de play da simulação observarmos o que acontece. A mensagem chega ao Switch B, é encaminhada para o Switch C e, finalmente, se direciona para o roteador.
+
+Essa é a execução do protocolo TCP, que é justamente o protocolo que estamos filtrando. Após passar para o Roteador, a mensagem volta para o Switch C e é encaminhada para o servidor da gerência.
+
+Contudo, isso é um erro, porque essa mensagem deveria ter sido bloqueada pelo Roteador. A mensagem do protocolo TCP que estabelece conexão do PC do pesquisador B com o servidor da gerência, e ela chegou ao servidor da gerência, ou seja, o roteador não realizou o filtro corretamente. Falta alguma configuração.
+
+Vamos voltar para o modo "Realtime", clicando no botão da barra inferior azul e descobrir o que está faltando. A configuração está na vinculação da subinterface a esta lista de acesso. A lista de acesso que criamos não está vinculada a nenhuma das subinterfaces, logo, o roteador não está fazendo a verificação do tráfego na nossa rede.
+
+Então clicamos no roteador e acessamos a aba CLI, para realizar essa vinculação. Para isso digitamos enable e depois configure terminal. Em seguida, acessaremos cada uma das subinterfaces criadas.
+
+Começaremos escrevendo interface Fa 0/0.1. Depois usaremos o comando ip access-group gerencial ?, porque "gerencial" é o nome que atribuímos à lista de acesso.
+
+Ao digitarmos ?, descobrimos que precisamos definir se o filtro será aplicado na entrada ou na saída da subinterface. No nosso caso será na entrada, para filtramos toda tentativa de tráfego que chegar e verificar se o acesso será permitido ou negado.
+
+Para isso escrevemos ip access-group gerencial in e pressionamos "Enter". A configuração foi realizada, então fechamos com exit. Ainda nesse CLI, repetiremos esse processo para as demais subinterfaces, usando a seta para cima do teclado para agilizar o processo.
+
+interface Fa 0/0.1
+ip access-group gerencial in
+exit
+interface Fa 0/0.2
+ip access-group gerencial in
+exit
+interface Fa 0/0.3
+ip access-group gerencial in
+exit
+COPIAR CÓDIGO
+Agora testaremos se está funcionando. Começaremos com o computador do Pesquisador B, que não deveria ter acesso. Abrindo o web browser, digitamos o endereço do nosso servidor, que é "172.16.4.2" e pressionamos "Enter". Após aguardarmos um tempo, nenhuma informação foi carregada e recebemos a mensagem "Request Timeout", ou seja, o filtro parece estar operando corretamente.
+
+Vamos tentar o mesmo teste com o Pesquisador A. Acessamos o computador, abrimos o navegador, digitamos "172.16.4.2" na barra da URL e, mais uma vez, a requisição de acesso é negada.
+
+Por último, vamos testar na gerência para descobrimos se esse computador está tendo acesso como deveria. Na barra de URL do navegador, escrevemos "172.16.4.2" e pressionamos "Enter". De fato, o computador da gerência tem acesso. Logo, a nossa lista parece ter sido configurada corretamente.
+
+Falta um detalhe. Faremos um ping do Pesquisador A para o computador da gerência, com a finalidade de verificar esse tráfego na nossa rede. Então abriremos a janela do Pesquisador A e acessamos o Command Prompt. Nele escreveremos ping 172.16.2.2 e pressionaremos "Enter".
+
+Observamos que há conectividade entre os computadores. Portanto os demais tráfegos estão sendo permitidos e o tráfego de acesso ao servidor pelos PCs que não estão designados na lista de acesso estão sendo devidamente bloqueados.
+
+Nossa lista de acesso está configurada e não estamos causando nenhum tipo de bloqueio na rede. Agora nós compreendemos o funcionamento da lista de acesso e quais cuidados devemos ter ao criá-la e configurá-la na nossa rede.
+
+Agora voltaremos para aqueles requisitos que mencionamos na aula 1. Um desses requisitos era justamente a conexão com a internet. Na sequência, aprenderemos como essa conexão funciona e aprenderemos como fazê-la.
+
+ DISCUTIR NO FÓRUM
+ PRÓXIMA ATIVIDADE
+ícone Redes: construindo um projeto com VLANs, políticas de acesso e conexão com internet Redes: construindo um projeto com VLANs, políticas de acesso e conexão com internet
+100% 
+AULA
+03
+ Tráfego de rede
+ AULA ATUAL
+
+03. Tráfego de rede
+ ATIVIDADES
+01
+Protocolos TCP e UDP
+12min
+02
+Para saber mais: como funcionam os protocolos TCP e UDP?
+03
+Protocolo TCP
+04
+Faça como eu fiz: adicionando um servidor web
+05
+Definindo tráfego na rede
+12min
+06
+Filtrando tráfego
+07
+Configurando listas de acesso
+07min
+08
+Faça como eu fiz: implementando a lista de acesso
+09
+Hora da prática
+10
+O que aprendemos?
+ Fórum do curso
+
+Ícone da Luri
+Luri
+Expadir
+Fechar
+
+Limpar conversa
+FAQ
+
+Enviar feedback
+Histórico de conversas
